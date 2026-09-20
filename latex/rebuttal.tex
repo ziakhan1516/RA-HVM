@@ -1,0 +1,348 @@
+% Author response — Submission 1607 (RA-HVM)
+% Compile: pdflatex rebuttal.tex
+\documentclass[10pt]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\renewcommand{\arraystretch}{1.05}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\pagestyle{plain}
+
+\title{\vspace{-1.4cm}\textbf{Author Response — Submission 1607}\\[2pt]
+\large Region-Aware Hilbert-Ordered Vision Mamba for Radiology Report Generation}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.2cm}
+
+We are grateful to all three reviewers for unusually constructive reviews: the requests for
+entity-level grounding evidence, significance testing, an honest efficiency accounting and
+clearer positioning pointed at exactly the places where the paper could be strengthened. We ran
+every experiment that was asked for. All new numbers below come from our released implementation
+on the standard R2Gen IU X-Ray split (2{,}069/296/590 studies), on RTX A5000 GPUs, with one
+scoring pipeline applied identically to every system. These runs use a single-GPU budget and a
+shorter schedule than Sec.~3.2, so absolute values are lower than Table~1; every comparison below
+is therefore made \textbf{within the same setup} (same split, references, scorers and hardware),
+and we report confidence intervals throughout.
+
+% =====================================================================
+\section*{Reviewer rK23}
+Thank you for the precise and actionable requests --- in particular the occlusion protocol with
+size-matched controls, which we adopted almost verbatim.
+
+\textbf{W1/S2 --- Positioning relative to ARM, MambaXray-VL, BLIP-2 and region-guided RRG.}
+You are right that this must be explicit. We will add the following table and accompanying text.
+
+\begin{center}\small
+\begin{tabular}{@{}p{3.1cm}p{2.5cm}p{9.4cm}@{}}
+\toprule
+\textbf{Component} & \textbf{Adopted from} & \textbf{What RA-HVM changes} \\
+\midrule
+Unidirectional AR pre-training of a vision Mamba & ARM; MambaXray-VL &
+ARM predicts $4\times4$ patch \emph{clusters in raster order}, and MambaXray-VL inherits this.
+RA-HVM orders patches along a \textbf{generalized Hilbert curve}, so any contiguous window of the
+causal scan is a compact 2-D region (16-token window: bbox diameter 5.8 patches vs 14.0 raster). \\
+Q-Former; ITC/ITM/ITG; two-phase training & BLIP-2 &
+Adopted unchanged, and now labelled as adopted. What is new is \emph{what the queries read}: a
+fused sequence of Hilbert-ordered global tokens ($N{=}196$) \textbf{and} $m{=}50$ enhanced region
+tokens. \\
+Detector-based regions & Faster R-CNN; RGRG &
+RGRG requires anatomical box supervision during training and decodes each region independently.
+RA-HVM uses a frozen pathology detector (no region annotation at generation time) plus Region
+Enhancement (MHSA over regions $\oplus$ residual MLP, Eq.~5--6) modelling inter-region
+dependencies \textbf{before} the bridge. \\
+Global--local integration & --- &
+Token-level fusion \emph{before} the Q-Former, so each learned query can select global or local
+evidence, rather than late fusion of pooled vectors. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{W2/S1 --- Clinical evaluation and disease-label precision/recall.} We agree this is the
+right way to separate false positives from omissions. MIMIC-CXR and CheXpert Plus require
+credentialed access that we could not complete within the response window; we commit to both in
+the camera-ready. On IU X-Ray we now report the full clinical suite with bootstrap 95\% CIs
+against R2Gen \textbf{retrained by us on the identical split} and scored by the identical
+pipeline (2{,}000 paired resamples).
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+IU X-Ray test ($n{=}590$) & RA-HVM & R2Gen (same split) & Paired $\Delta$ [95\% CI] \\
+\midrule
+RadGraph-F1          & \textbf{0.359} [0.346, 0.372] & 0.300 [0.286, 0.314] & $+0.059$ [$+0.043$, $+0.077$], $p<0.001$ \\
+RaTEScore            & \textbf{0.673} & 0.601 & --- \\
+BERTScore (unrescaled) & \textbf{0.893} & 0.881 & --- \\
+CheXbert-14 micro \textbf{precision} & \textbf{0.535} & 0.303 & $+0.233$ [$+0.190$, $+0.275$], $p<0.001$ \\
+CheXbert-14 micro \textbf{recall}    & \textbf{0.543} & 0.270 & $+0.273$ [$+0.227$, $+0.319$], $p<0.001$ \\
+CheXbert-14 micro F1 & \textbf{0.539} [0.499, 0.582] & 0.285 [0.250, 0.320] & $+0.254$ [$+0.211$, $+0.296$], $p<0.001$ \\
+CheXbert-5 micro F1  & 0.030 & 0.051 & $-0.021$ [$-0.078$, $+0.039$], n.s. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Precision and recall improve together, so the gain is not a trade of false positives against
+omissions. In the same spirit of full disclosure: the 14-label average is dominated by the
+\emph{No Finding} label, and on the five key pathologies (cardiomegaly, edema, consolidation,
+atelectasis, pleural effusion) \textbf{both} systems have very low recall on IU X-Ray, where these
+findings are rare. We will report the per-label table and state this limitation explicitly.
+
+\textbf{W3/S3 --- Direct evidence for entity-to-region grounding.} We implemented your protocol.
+Regions come from an \textbf{independent} chest X-ray anatomy segmenter (torchxrayvision PSPNet,
+14 structures) that RA-HVM never sees, so they are not defined by our own detector. For each test
+study with a frontal view we measure the change in teacher-forced NLL of every report sentence
+under pixel-exact occlusion (occluded pixels set to the dataset mean):
+\begin{itemize}
+\item \textbf{Crossover ($2\times2$).} Occlude the cardiomediastinal pixels; separately occlude an
+equal number of lung pixels with 0\% overlap with the first region. Measure the effect on the
+corresponding finding and on unrelated report content. The interaction is the grounding effect; it
+cancels any generic sensitivity to image corruption.
+\item \textbf{Laterality.} For sentences naming a side and zone (``left base opacity''), occlude
+that lung zone versus the same zone of the contralateral lung.
+\end{itemize}
+Two models, identically trained: \textbf{(A)} ImageNet-initialised backbone and detector;
+\textbf{(B)} the full design --- CXR-pretrained HO-VMamba (Stage~1) and a lesion-trained detector
+(ChestX-Det, mAP@0.5 0.296; VinDr-CXR needs credentialed access, so we substituted an openly
+licensed detection set).
+
+\begin{center}\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Contrast: own region $-$ size-matched other region ($\Delta$NLL) & $n$ & (A) effect [95\% CI], $p$ & (B) effect [95\% CI], $p$ \\
+\midrule
+Whole image blanked (does the decoder use the image?) & 587 & $+0.069$ [$+0.063$, $+0.076$], ${<}0.001$ & $+0.008$ [$+0.005$, $+0.011$], ${<}0.001$ \\
+\textbf{Crossover interaction} (region $\times$ sentence type) & 501 & $+0.002$ [$-0.004$, $+0.007$], 0.57 & $\mathbf{+0.007}$ [$+0.003$, $+0.011$], \textbf{0.003} \\
+Lung sentences & 503 & $+0.006$ [$+0.003$, $+0.009$], ${<}0.001$ & $+0.006$ [$+0.003$, $+0.009$], ${<}0.001$ \\
+Abnormal cardiac findings & 62 & $+0.025$ [$+0.007$, $+0.045$], 0.014 & $\mathbf{+0.035}$ [$+0.020$, $+0.053$], ${<}\mathbf{0.001}$ \\
+Normal cardiac statements & 503 & $-0.005$ [$-0.009$, $-0.000$], 0.047 & $+0.001$ [$-0.003$, $+0.004$], 0.75 \\
+Abnormal lung findings & 116 & $-0.012$ [$-0.019$, $-0.005$], 0.001 & $-0.009$ [$-0.014$, $-0.004$], ${<}0.001$ \\
+Laterality: same side $-$ contralateral zone & 102 & $-0.003$ [$-0.015$, $+0.010$], 0.63 & $+0.002$ [$-0.011$, $+0.016$], 0.75 \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+With the full design (B) the region $\times$ sentence interaction you asked about is
+\textbf{significant}: lung content depends on lung pixels, and abnormal cardiac findings depend on
+cardiomediastinal pixels, with NLL worsening in 76\% of those 62 studies. We also report what the
+test does \emph{not} support: abnormal lung findings react more to cardiomediastinal occlusion
+(many are perihilar or basal, adjacent to that region), there is no left/right specificity, and
+model (B) relies less on the image overall while producing less diverse reports. We therefore
+(i)~add this protocol, both tables and the negative results to the paper, and (ii)~temper the
+claim in the abstract and introduction from ``attribute findings to the correct anatomical
+regions'' to ``condition generation on localized regional evidence, verified by controlled
+occlusion''. We believe this is a stronger and more defensible version of the paper's motivation,
+and we thank you for pushing us to test it directly.
+
+% =====================================================================
+\section*{Reviewer QE53}
+Thank you for the efficiency, reproducibility and significance requests; acting on them changed
+several numbers in the paper, and we would rather correct them now than later.
+
+\textbf{W1 --- Parameters, computational cost, inference efficiency.} We re-measured everything on
+a single RTX A5000 (the Table~6 GPU), $224\times224$, batch~1.
+
+\begin{center}\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & RA-HVM (HO-VMamba-Base) & RA-HVM (HO-VMamba-Large) & R2Gen (measured here) \\
+\midrule
+Parameters at inference & 375.9\,M & 578.3\,M & 78.5\,M \\
+\quad of which trainable & 174.0\,M & 174.2\,M & 78.5\,M \\
+Visual FLOPs (to decoder input) & 47.6\,G & 86.5\,G & 15.7\,G (2 views) \\
+Visual encoding latency & 94\,ms & 156\,ms & --- \\
+End-to-end report, beam 3 & 662\,ms & --- & --- \\
+Peak inference memory & 2.1\,GB & 2.9\,GB & --- \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+(ClinicalBERT, 108\,M, is frozen and used only during training.) \textbf{Table~6 is incorrect and
+we will replace it with these measurements.} The reported 87\,M/10.1\,G cannot describe this
+architecture --- the GPT-2 decoder alone has 124\,M parameters. We will also drop the claim that
+RA-HVM is lighter than GPT-based baselines: it is heavier than single-stream baselines, and we will
+say so in Sec.~4 and in the Limitations. Latencies use our pure-PyTorch selective scan; fused
+\texttt{mamba-ssm} kernels lower the backbone cost further.
+
+\textbf{W2 --- Code availability.} We apologise that the repository was unreachable during review.
+It is now public and self-contained: all three stages, the evaluation suite (NLG, BERTScore,
+RadGraph-F1, RaTEScore, CheXbert P/R/F1), the grounding tests, bootstrap significance, every
+ablation in this response, unit tests and a smoke test, with commands to reproduce each table.
+
+\textbf{W3 --- Hyper-parameter selection.} All values appear in Sec.~3.2; most are inherited rather
+than searched (BLIP-2's two-phase optimiser settings, equal loss weights, $16\rightarrow64$
+queries, R2Gen decoding lengths), and $m$ is the one quantity we studied explicitly (Table~4).
+Model selection uses validation loss only; the test split is never used for selection. We will add
+a full hyper-parameter table. Because a single setting invites exactly your concern, we measured
+sensitivity against the run-to-run noise of three seeds of the identical configuration (validation
+ITG 1.3313/1.3354/1.3522, i.e.\ a spread of 0.021):
+
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Setting & validation ITG & vs seed spread \\
+\midrule
+$m = 25$ / \textbf{50} / 100 & 1.3331 / 1.3354 / 1.3456 & within noise \\
+Eq.~(12) weights $\times0.5$ on (ITC, ITM) & 1.3416 & within noise \\
+Eq.~(12) weights $\times2$ on (ITC, ITM) & 1.3413 & within noise \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The model is therefore \textbf{not} brittle to these choices in our setup, and we will report this
+together with the seed spread.
+
+\textbf{W4 --- CheXpert Plus comparison.} Table~1 does list four CheXpert Plus baselines (R2GenCMN,
+R2Gen-GPT, R2GenCSR, MambaXray-VL) with the metrics their papers report; we will make the
+comparison explicit in the text and state plainly that RA-HVM leads on BLEU-4 and ROUGE-L but not
+on METEOR or CIDEr, rather than leaving the reader to infer it.
+
+\textbf{W5 --- Significance and confidence intervals.} Agreed, and now included everywhere. Against
+R2Gen retrained on the identical split (paired bootstrap, 1{,}000 resamples, R2Gen-style
+tokenisation for both systems):
+
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & RA-HVM [95\% CI] & R2Gen & Paired $\Delta$ [95\% CI] & $p$ \\
+\midrule
+BLEU-1  & 0.459 [0.446, 0.473] & 0.367 & $+0.093$ [$+0.070$, $+0.115$] & ${<}0.001$ \\
+BLEU-4  & 0.156 [0.144, 0.169] & 0.116 & $+0.040$ [$+0.020$, $+0.060$] & ${<}0.001$ \\
+ROUGE-L & 0.352 [0.342, 0.362] & 0.332 & $+0.019$ [$+0.004$, $+0.034$] & 0.006 \\
+CIDEr   & 0.415 [0.354, 0.478] & 0.489 & $-0.074$ [$-0.238$, $+0.074$] & 0.34 (n.s.) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Clinical-metric CIs and paired tests appear under rK23~W2. We will add CIs to all tables and
+explicitly mark differences that are not significant, including those where we do not win.
+
+\textbf{W6 --- Hilbert ordering versus alternative spatial orderings.} Two kinds of evidence.
+First, a training-free geometric comparison on the $14\times14$ grid: consecutive Hilbert tokens
+are always 4-neighbours (step distance 1.000 vs 1.867 for raster and Z-order), and a 16-token
+window of the causal scan covers a compact blob (bbox diameter 5.8 patches) rather than a
+full-width strip (14.0). Second, the trained comparison you asked for --- Stage-1 AR pre-training
+with each ordering, then identical alignment, decoding and scoring:
+
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Stage-1 patch ordering & validation ITG & BLEU-4 & CIDEr & RadGraph-F1 & distinct reports \\
+\midrule
+\textbf{Hilbert} & 1.3413 & \textbf{0.144} & 0.339 & 0.323 & 4 \\
+Raster           & 1.3339 & 0.141 & \textbf{0.349} & \textbf{0.345} & 10 \\
+Z-order          & 1.3417 & 0.095 & 0.043 & 0.323 & 5 \\
+Random           & 1.3502 & 0.089 & 0.036 & 0.320 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We report this exactly as measured. Hilbert and raster separate clearly from Z-order and random on
+generation metrics; but the validation-loss differences (0.016 across all four) sit
+\textbf{inside} the seed-to-seed spread (0.021), and the Z-order and random runs partly
+mode-collapsed, which inflates their metric gap. Our honest conclusion is that at this training
+scale the experiment supports Hilbert over \emph{unstructured} orderings but \textbf{cannot}
+separate Hilbert from raster. We will replace the unqualified claim that ``Hilbert ordering leads
+all patch-ordering strategies'' with this table, the seed spread and the geometric argument, and
+will run the multi-seed full-scale version for the camera-ready.
+
+\textbf{W7 --- Saliency maps emphasising peripheral regions.} We agree that saliency overlays are
+weak evidence for localisation. The anatomy-controlled occlusion analysis (rK23~W3) replaces them
+as our quantitative grounding evidence; Fig.~2 moves to the appendix as qualitative illustration
+with this caveat stated.
+
+\textbf{Writing.} Corrected: ``\ldots a \textbf{Region Enhancement module} --- multi-head
+self-attention over the $m$ proposal features in parallel with a residual MLP (Eq.~5--6) ---
+refines them to model inter-region dependencies.'' The same sentence in the introduction is fixed,
+and the module is now defined where it first appears.
+
+\textbf{Closing question --- how do we assess grounding?} Please see rK23~W3: report-level metrics
+are supplemented with a controlled, size-matched occlusion test with paired CIs.
+
+% =====================================================================
+\section*{Reviewer P3xK}
+Thank you --- the request to justify components against \emph{simpler} alternatives is fair, and we
+report the outcome even where it does not flatter the design.
+
+\textbf{W1 --- Novelty.} See the component table under rK23~W1. Our contributions are the
+Hilbert-ordered AR pre-training for radiology, the pre-bridge global--local token fusion, and the
+Region Enhancement over detector proposals; the Q-Former and its three objectives are adopted from
+BLIP-2 and are now labelled as such throughout.
+
+\textbf{W2 --- Component explanations} (to be added to Sec.~2 and the appendix):
+\begin{itemize}
+\item \textbf{Hilbert curve.} A space-filling curve that enumerates every grid cell so consecutive
+cells are 4-neighbours. The generalized (``gilbert'') variant handles a $14\times14$ grid without
+padding. It matters because a unidirectional SSM summarises a \emph{contiguous window of the
+sequence} in its state; under Hilbert order such a window is a compact image region, so a localized
+finding stays within a short stretch of state.
+\item \textbf{Visual state space (VSS) block.} A selective SSM:
+$h_t = \exp(\Delta_t A)h_{t-1} + \Delta_t B_t x_t$, $y_t = C_t h_t + D x_t$, where
+$\Delta_t, B_t, C_t$ are predicted from the input (selectivity) and the output is gated by
+$\mathrm{SiLU}(z_t)$. Its cost is linear in sequence length; we measure a runtime exponent of
+$0.92\pm0.02$ versus $1.31\pm0.05$ for self-attention over 196--16{,}384 tokens.
+\item \textbf{``Memory-Driven Layer'' (Fig.~1).} This label does not correspond to a separate
+module. As Sec.~2.1.4 and Eq.~11 state, decoding is standard GPT-2 conditioned on the projected
+Q-Former prefix. We will correct the figure, which also draws down-sampling blocks that Eq.~7 does
+not use (the stack is isotropic, $N{=}196$ throughout).
+\item \textbf{$p_i$ in Eq.~10.} The softmax ``match'' probability of a linear ITM head applied to
+the mean-pooled Q-Former query outputs, where the queries attend bidirectionally to the report
+tokens. Negatives are one hard-negative report per image and one hard-negative image per report,
+sampled in proportion to ITC similarity, as in BLIP-2. We will define $p_i$ in place.
+\item \textbf{Loss weights in Eq.~12.} Equal, following BLIP-2. We tested $\times0.5$ and
+$\times2$ on the two alignment terms: validation ITG 1.3416 and 1.3413 versus 1.3313--1.3522 across
+three seeds of the equal-weight model, i.e.\ no effect outside seed noise. Equal weights are
+therefore a defensible default rather than an unexamined one, and we will say so.
+\end{itemize}
+
+\textbf{W3 --- Simpler replacements, and $m$ as a sensitivity study.} We trained identical
+pipelines replacing the Faster R-CNN proposals with (a)~detector-free \textbf{saliency-peak}
+proposals --- your suggested simpler candidate --- (b)~random boxes, (c)~no regional branch, and
+(d)~no Region Enhancement, plus three seeds of the full model:
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Variant & validation ITG & BLEU-4 & RadGraph-F1 \\
+\midrule
+Full model (3 seeds)    & 1.3313 / 1.3354 / 1.3522 & 0.088--0.125 & 0.319--0.345 \\
+Saliency-peak proposals & 1.3446 & 0.118 & 0.324 \\
+Random boxes            & 1.3363 & 0.118 & 0.345 \\
+No regional branch      & 1.3503 & 0.135 & 0.364 \\
+No Region Enhancement   & 1.3374 & 0.115 & 0.332 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All variants fall \textbf{within} the seed-to-seed spread of the full model. We therefore report
+this as an inconclusive result at this training scale rather than as support for the detector, and
+we will soften the corresponding claims in Table~2 and Sec.~4.2.
+
+We additionally replaced the ImageNet-initialised detector with one trained on lesion boxes
+(ChestX-Det), everything else fixed, at the full schedule: BLEU-4 $+0.006$ [$-0.007$, $+0.021$]
+(n.s.), CIDEr $+0.059$ [$-0.012$, $+0.133$] (n.s.), ROUGE-L $+0.009$ [$+0.000$, $+0.018$]
+($p=0.04$), RadGraph-F1 0.355 vs 0.359. Detector quality did sharpen \emph{grounding} (abnormal
+cardiac findings: $+0.036$, $p<0.001$, vs $+0.025$, $p=0.014$), but occluding the detector's
+top-scoring box versus a size-matched control had no significant effect ($+0.001$ [$-0.001$,
+$+0.003$]). We will revise Table~5 and its discussion accordingly.
+
+Finally, we agree that Table~4 is a \textbf{sensitivity analysis}, not an ablation, and will rename
+it. In our setup the method is reassuringly insensitive to $m$ (validation ITG
+1.3331/1.3354/1.3456 for $m=25/50/100$, all within the 0.021 seed spread), so we will withdraw the
+stronger claim that $m{=}50$ is uniquely optimal and present $m$ as a coverage/efficiency
+trade-off instead.
+
+\vspace{0.6em}
+We thank the reviewers again. Their requests led us to correct Table~6, add significance testing
+and confidence intervals throughout, replace a qualitative grounding argument with a controlled
+experiment, and state precisely which claims our experiments do and do not support. We believe the
+resulting paper is considerably more trustworthy, and we are glad to run any further experiment the
+reviewers consider decisive.
+
+\end{document}

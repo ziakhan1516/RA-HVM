@@ -9,5 +9,5 @@ checkpoints/
 runs/
 envs/
 .venv/
-latex/*.pdf
+
 latex/*.aux
