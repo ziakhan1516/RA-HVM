@@ -1,0 +1,73 @@
+# Smoke-test config: the 569-study IU X-Ray parquet, HO-VMamba-Base.
+# Everything runs end to end on one 12GB GPU in a few minutes.
+name: rahvm_iu_small
+
+data:
+  type: parquet
+  parquet: data/iu_xray_small/data/test-00000-of-00001.parquet
+  text_field: findings
+  image_size: 224
+  num_images: 1          # this parquet has one view per study
+  max_words: 60
+  splits: [0.7, 0.1, 0.2]
+  seed: 42
+
+model:
+  size: base             # 'large' = the paper's HO-VMamba-Large (d=1024, depth=24)
+  image_size: 224
+  patch_size: 16
+  patch_order: hilbert   # hilbert | raster | zorder | random  (Table 4 ablation)
+  scan_backend: auto
+  grad_checkpointing: true    # stage 1 backprops through the whole backbone; without this,
+                              # batch 4 already peaks at ~12GB on a 12GB card. No-op in
+                              # stages 2-3, where the backbone is frozen.
+  backbone_ckpt: checkpoints/pretrained/arm/ARM-PT-B.pth
+  detector_ckpt: null    # set to a VinDr-CXR Faster R-CNN checkpoint when available
+  bert_dir: checkpoints/pretrained/bert-base-uncased
+  clinicalbert_dir: checkpoints/pretrained/Bio_ClinicalBERT
+  gpt2_dir: checkpoints/pretrained/gpt2
+  num_proposals: 50      # m=50 (Table 4: best coverage/noise trade-off)
+  region_heads: 8
+  fusion_width: 512
+  embed_dim: 256
+  max_txt_len: 60
+  use_regional: true
+  use_region_enhancement: true
+  use_qformer: true
+  freeze_backbone: true
+  freeze_gpt2_body: true
+
+stage1:                  # autoregressive pre-training of HO-VMamba
+  epochs: 2
+  lr: 1.0e-4
+  weight_decay: 0.05
+  warmup_epochs: 1
+  batch_size: 8
+  amp: true
+  clip_grad: 1.0
+  out_dir: checkpoints/runs/iu_small/stage1
+
+representation:          # BLIP-2 phase 1: L_ITC + L_ITM + L_ITG, 16 queries
+  epochs: 2
+  lr: 1.0e-4
+  weight_decay: 0.01
+  beta2: 0.999
+  warmup_steps: 50
+  batch_size: 4
+  num_query_token: 16
+  amp: true
+  clip_grad: 1.0
+  out_dir: checkpoints/runs/iu_small/representation
+
+generation:              # BLIP-2 phase 2: L_ITG only, 64 queries
+  epochs: 2
+  lr: 1.0e-3
+  weight_decay: 0.01
+  warmup_steps: 50
+  batch_size: 4
+  num_query_token: 64
+  max_new_tokens: 80     # 80/76/90 for IU X-Ray / MIMIC-CXR / CheXpert Plus
+  num_beams: 3
+  amp: true
+  clip_grad: 1.0
+  out_dir: checkpoints/runs/iu_small/generation

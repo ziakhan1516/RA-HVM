@@ -1,0 +1,68 @@
+data:
+  image_root: data/iu_xray_full/images
+  image_size: 224
+  jsonl:
+    test: data/iu_xray_full/test.jsonl
+    train: data/iu_xray_full/train.jsonl
+    val: data/iu_xray_full/val.jsonl
+  max_words: 60
+  num_images: 1
+  text_field: response
+  type: jsonl
+generation:
+  amp: true
+  batch_size: 36
+  clip_grad: 1.0
+  epochs: 20
+  lr: 0.001
+  max_new_tokens: 80
+  num_beams: 3
+  num_query_token: 64
+  out_dir: checkpoints/runs/iu_xray_final/generation
+  warmup_steps: 1000
+  weight_decay: 0.01
+model:
+  backbone_ckpt: checkpoints/runs/iu_xray/stage1/stage1_best.pth
+  bert_dir: checkpoints/pretrained/bert-base-uncased
+  clinicalbert_dir: checkpoints/pretrained/Bio_ClinicalBERT
+  detector_ckpt: checkpoints/pretrained/detector_chestxdet_resnet34.pth
+  embed_dim: 256
+  feature_standardize: true
+  freeze_backbone: true
+  freeze_gpt2_body: true
+  fusion_width: 512
+  gpt2_dir: checkpoints/pretrained/gpt2
+  grad_checkpointing: true
+  image_size: 224
+  max_txt_len: 60
+  num_proposals: 50
+  patch_order: hilbert
+  patch_size: 16
+  region_heads: 8
+  scan_backend: auto
+  size: base
+  use_qformer: true
+  use_region_enhancement: true
+  use_regional: true
+  detector_unnormalize: true
+name: rahvm_iu_xray_final
+representation:
+  amp: true
+  batch_size: 32
+  beta2: 0.999
+  clip_grad: 1.0
+  epochs: 25
+  lr: 0.0001
+  num_query_token: 16
+  out_dir: checkpoints/runs/iu_xray_final/representation
+  warmup_steps: 1000
+  weight_decay: 0.01
+stage1:
+  amp: true
+  batch_size: 4
+  clip_grad: 1.0
+  epochs: 2
+  lr: 0.0001
+  out_dir: checkpoints/runs/iu_xray_final/stage1
+  warmup_epochs: 1
+  weight_decay: 0.05

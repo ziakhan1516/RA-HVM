@@ -1,0 +1,73 @@
+{
+  "device": "NVIDIA GeForce RTX 4070",
+  "scaling": {
+    "ho_vmamba": [
+      {
+        "tokens": 196,
+        "ms": 13.35
+      },
+      {
+        "tokens": 784,
+        "ms": 35.18
+      },
+      {
+        "tokens": 2025,
+        "ms": 86.83
+      },
+      {
+        "tokens": 4096,
+        "ms": 162.46
+      },
+      {
+        "tokens": 8100,
+        "ms": 307.54
+      },
+      {
+        "tokens": 16384,
+        "ms": 668.69
+      }
+    ],
+    "self_attention": [
+      {
+        "tokens": 196,
+        "ms": 1.02
+      },
+      {
+        "tokens": 784,
+        "ms": 0.99
+      },
+      {
+        "tokens": 2025,
+        "ms": 4.13
+      },
+      {
+        "tokens": 4096,
+        "ms": 12.4
+      },
+      {
+        "tokens": 8100,
+        "ms": 44.02
+      },
+      {
+        "tokens": 16384,
+        "ms": 165.27
+      }
+    ],
+    "exponent_ho_vmamba": 0.886,
+    "exponent_self_attention": 1.21
+  },
+  "params_M": {
+    "backbone": 80.1,
+    "detector": 38.4,
+    "region_enhance": 12.6,
+    "qformer": 120.4,
+    "gpt2": 124.4
+  },
+  "params_total_M": 486.7,
+  "params_trainable_M": 174.0,
+  "latency_encode_ms": 83.27,
+  "throughput_img_s": 12.0,
+  "peak_mem_inference_GB": 2.09,
+  "backbone_FLOPs_G": 16.2,
+  "FLOPs_source": "fvcore"
+}

@@ -1,0 +1,107 @@
+{
+  "full_model": {
+    "unique": 1,
+    "n": 60,
+    "distinct_ratio": 0.016666666666666666,
+    "top_share": 1.0,
+    "top": "heart size and mediastinal silhouette are within normal limits. no focal consolidation, pleural effusion, or pneumothorax. no focal consolidation, pleural effusion, or pneumothorax. no focal consolidation, pleural effusion, or pneumothorax. no focal consolidation, pleural effusion, or pneumothorax. no focal consolidation, pleural effusion"
+  },
+  "hilbert": {
+    "unique": 1,
+    "n": 60,
+    "distinct_ratio": 0.016666666666666666,
+    "top_share": 1.0,
+    "top": "heart size and mediastinal contours are within normal limits. there is no focal consolidation, pneumothorax, or pneumothorax."
+  },
+  "m=100": {
+    "unique": 1,
+    "n": 60,
+    "distinct_ratio": 0.016666666666666666,
+    "top_share": 1.0,
+    "top": "heart size and mediastinal contours are within normal limits. no focal consolidation, pleural effusion, or pneumothorax."
+  },
+  "m=10": {
+    "unique": 1,
+    "n": 60,
+    "distinct_ratio": 0.016666666666666666,
+    "top_share": 1.0,
+    "top": "the lungs are clear. no pneumothorax or pneumothorax or pneumothorax or pneumothorax or pneumothorax or pneumothorax or pneumothorax or pneumothorax or pneumothorax or pneumothorax or pneumothorax or pneumothorax or pneumothorax or pneumothorax or pneumothorax"
+  },
+  "m=25": {
+    "unique": 1,
+    "n": 60,
+    "distinct_ratio": 0.016666666666666666,
+    "top_share": 1.0,
+    "top": "the lungs are clear. the lungs are clear. the lungs are clear. the lungs are clear. the lungs are clear. the lungs are clear. the lungs are clear. the lungs are clear.the lungs are clear.the lungs are clear.the lungs are clear.the lungs are clear.the lungs are clear.the lungs are clear.the lungs are clear.the lungs are clear."
+  },
+  "m=50": {
+    "unique": 1,
+    "n": 60,
+    "distinct_ratio": 0.016666666666666666,
+    "top_share": 1.0,
+    "top": "the lungs are clear. no pleural effusion or pneumothorax. no pleural effusion or pneumothorax. no pneumothorax or pleural effusion. no pneumothorax or pleural effusion. no pneumothorax or pleural effusion. no pneumothorax or pleural effusion. no pneumothorax or pleural eff"
+  },
+  "m=75": {
+    "unique": 1,
+    "n": 60,
+    "distinct_ratio": 0.016666666666666666,
+    "top_share": 1.0,
+    "top": "the heart and lungs are clear. there is no evidence of pneumothorax or pneumothorax."
+  },
+  "random": {
+    "unique": 1,
+    "n": 60,
+    "distinct_ratio": 0.016666666666666666,
+    "top_share": 1.0,
+    "top": "heart size and contours are within normal limits. no focal consolidation, pleural effusion, or pneumothorax."
+  },
+  "raster": {
+    "unique": 1,
+    "n": 60,
+    "distinct_ratio": 0.016666666666666666,
+    "top_share": 1.0,
+    "top": "the cardiomediastinal silhouette is within normal limits."
+  },
+  "wo_Hilbert_ordering": {
+    "unique": 1,
+    "n": 60,
+    "distinct_ratio": 0.016666666666666666,
+    "top_share": 1.0,
+    "top": "cardiac and mediastinal contours are within normal limits."
+  },
+  "wo_Q-Former": {
+    "unique": 4,
+    "n": 60,
+    "distinct_ratio": 0.06666666666666667,
+    "top_share": 0.95,
+    "top": "heart size and mediastinal contour are within normal limits. no focal consolidation, pneumothorax, or pneumothorax."
+  },
+  "wo_Region_Enhancement": {
+    "unique": 1,
+    "n": 60,
+    "distinct_ratio": 0.016666666666666666,
+    "top_share": 1.0,
+    "top": "heart size and mediastinal contours are within normal limits. there is no focal consolidation, pleural effusion, or pneumothorax."
+  },
+  "wo_autoregressive_pre-training": {
+    "unique": 1,
+    "n": 60,
+    "distinct_ratio": 0.016666666666666666,
+    "top_share": 1.0,
+    "top": "cardiac and mediastinal contours are within normal limits."
+  },
+  "wo_regional_branch": {
+    "unique": 1,
+    "n": 60,
+    "distinct_ratio": 0.016666666666666666,
+    "top_share": 1.0,
+    "top": "heart size and mediastinal contours are within normal limits. there is no focal consolidation, pleural effusion, or pneumothorax."
+  },
+  "zorder": {
+    "unique": 1,
+    "n": 60,
+    "distinct_ratio": 0.016666666666666666,
+    "top_share": 1.0,
+    "top": "heart size and pulmonary vascularity are within normal limits. no focal consolidation, pneumothorax, or pneumothorax. no pneumothorax or pneumothorax. no pneumothorax or pneumothorax or pneumothorax or pneumothorax. no pneumothorax or pneumothorax. no pneumothorax or pneumothorax."
+  }
+}

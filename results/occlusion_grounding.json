@@ -1,0 +1,265 @@
+{
+  "n": 25,
+  "effect_diff": 8.338689804077154e-08,
+  "effect_ci": [
+    -3.445148468017579e-07,
+    5.174676577250163e-07
+  ],
+  "focus_diff": 0.013161975840178801,
+  "focus_ci": [
+    -0.05015602394447163,
+    0.07642481602175664
+  ],
+  "rows": [
+    {
+      "id": "CXR3030_IM-1405",
+      "n_sent": 5,
+      "lesion_effect": 1.049041748046875e-06,
+      "control_effect": 3.218650817871094e-07,
+      "lesion_focus": 0.29411764705882354,
+      "control_focus": 0.4126984126984127,
+      "abs_shift": 1.621246337890625e-06,
+      "clean_nll": 0.9658863306045532
+    },
+    {
+      "id": "CXR38_IM-1911",
+      "n_sent": 4,
+      "lesion_effect": 1.341104507446289e-07,
+      "control_effect": -3.7997961044311523e-07,
+      "lesion_focus": 0.5737704918032787,
+      "control_focus": 0.3473684210526316,
+      "abs_shift": 9.08970832824707e-07,
+      "clean_nll": 0.6272496953606606
+    },
+    {
+      "id": "CXR3957_IM-2022",
+      "n_sent": 3,
+      "lesion_effect": -4.3710072835286457e-07,
+      "control_effect": 4.3710072835286457e-07,
+      "lesion_focus": 0.8333333333333334,
+      "control_focus": 0.6666666666666666,
+      "abs_shift": 5.960464477539062e-07,
+      "clean_nll": 0.8023507396380106
+    },
+    {
+      "id": "CXR621_IM-2203",
+      "n_sent": 4,
+      "lesion_effect": 8.195638656616211e-08,
+      "control_effect": 2.3096799850463867e-07,
+      "lesion_focus": 0.45528455284552843,
+      "control_focus": 0.4528301886792453,
+      "abs_shift": 9.164214134216309e-07,
+      "clean_nll": 0.7685932070016861
+    },
+    {
+      "id": "CXR1347_IM-0225",
+      "n_sent": 3,
+      "lesion_effect": -3.3775965372721356e-07,
+      "control_effect": -3.3775965372721356e-07,
+      "lesion_focus": 0.38028169014084506,
+      "control_focus": 0.717948717948718,
+      "abs_shift": 1.4106432596842449e-06,
+      "clean_nll": 1.1126707593599956
+    },
+    {
+      "id": "CXR2915_IM-1317",
+      "n_sent": 8,
+      "lesion_effect": 1.1324882507324219e-06,
+      "control_effect": 5.662441253662109e-07,
+      "lesion_focus": 0.3256880733944954,
+      "control_focus": 0.26785714285714285,
+      "abs_shift": 3.248453140258789e-06,
+      "clean_nll": 1.4868632331490517
+    },
+    {
+      "id": "CXR34_IM-1644",
+      "n_sent": 3,
+      "lesion_effect": 3.7749608357747394e-07,
+      "control_effect": 5.960464477539063e-08,
+      "lesion_focus": 0.4095238095238095,
+      "control_focus": 0.4117647058823529,
+      "abs_shift": 2.086162567138672e-06,
+      "clean_nll": 0.8586264451344808
+    },
+    {
+      "id": "CXR2590_IM-1083",
+      "n_sent": 3,
+      "lesion_effect": 1.0232130686442058e-06,
+      "control_effect": 1.996755599975586e-06,
+      "lesion_focus": 0.4413145539906103,
+      "control_focus": 0.5714285714285714,
+      "abs_shift": 2.115964889526367e-06,
+      "clean_nll": 0.7601971427599589
+    },
+    {
+      "id": "CXR1176_IM-0119",
+      "n_sent": 2,
+      "lesion_effect": 3.8743019104003906e-07,
+      "control_effect": -5.960464477539062e-07,
+      "lesion_focus": 0.8421052631578947,
+      "control_focus": 0.8,
+      "abs_shift": 5.662441253662109e-07,
+      "clean_nll": 0.9460675716400146
+    },
+    {
+      "id": "CXR738_IM-2296",
+      "n_sent": 3,
+      "lesion_effect": 1.7285346984863281e-06,
+      "control_effect": 3.178914388020833e-07,
+      "lesion_focus": 0.7010309278350515,
+      "control_focus": 0.5,
+      "abs_shift": 1.9272168477376303e-06,
+      "clean_nll": 0.9281121293703715
+    },
+    {
+      "id": "CXR2480_IM-1009",
+      "n_sent": 5,
+      "lesion_effect": -8.940696716308594e-07,
+      "control_effect": 7.987022399902344e-07,
+      "lesion_focus": 0.5693430656934306,
+      "control_focus": 0.35789473684210527,
+      "abs_shift": 1.633167266845703e-06,
+      "clean_nll": 0.9555281519889831
+    },
+    {
+      "id": "CXR3222_IM-1522",
+      "n_sent": 3,
+      "lesion_effect": -3.178914388020833e-07,
+      "control_effect": -8.344650268554688e-07,
+      "lesion_focus": 0.5,
+      "control_focus": 0.6481481481481481,
+      "abs_shift": 3.973642985026042e-07,
+      "clean_nll": 0.659319539864858
+    },
+    {
+      "id": "CXR1005_IM-0006",
+      "n_sent": 3,
+      "lesion_effect": -5.364418029785156e-07,
+      "control_effect": -2.1855036417643228e-07,
+      "lesion_focus": 0.684931506849315,
+      "control_focus": 0.5263157894736842,
+      "abs_shift": 1.4503796895345051e-06,
+      "clean_nll": 0.8023515542348226
+    },
+    {
+      "id": "CXR3542_IM-1734",
+      "n_sent": 4,
+      "lesion_effect": -6.705522537231445e-07,
+      "control_effect": -1.1473894119262695e-06,
+      "lesion_focus": 0.6,
+      "control_focus": 0.4155844155844156,
+      "abs_shift": 6.705522537231445e-07,
+      "clean_nll": 0.6345356330275536
+    },
+    {
+      "id": "CXR325_IM-1539",
+      "n_sent": 3,
+      "lesion_effect": 2.1855036417643228e-06,
+      "control_effect": -7.748603820800781e-07,
+      "lesion_focus": 0.5058823529411764,
+      "control_focus": 0.6410256410256411,
+      "abs_shift": 3.3775965372721353e-06,
+      "clean_nll": 0.9647307594617208
+    },
+    {
+      "id": "CXR2785_IM-1220",
+      "n_sent": 3,
+      "lesion_effect": -6.159146626790365e-07,
+      "control_effect": 2.582867940266927e-07,
+      "lesion_focus": 0.6666666666666666,
+      "control_focus": 0.6153846153846154,
+      "abs_shift": 1.0132789611816406e-06,
+      "clean_nll": 0.8023515343666077
+    },
+    {
+      "id": "CXR3991_IM-2044",
+      "n_sent": 3,
+      "lesion_effect": 1.5298525492350261e-06,
+      "control_effect": -4.76837158203125e-07,
+      "lesion_focus": 0.7387387387387387,
+      "control_focus": 0.625,
+      "abs_shift": 2.205371856689453e-06,
+      "clean_nll": 0.8727688988049825
+    },
+    {
+      "id": "CXR3527_IM-1724",
+      "n_sent": 2,
+      "lesion_effect": -3.5762786865234375e-07,
+      "control_effect": -2.086162567138672e-07,
+      "lesion_focus": 0.6666666666666666,
+      "control_focus": 0.8888888888888888,
+      "abs_shift": 3.5762786865234375e-07,
+      "clean_nll": 0.8700912892818451
+    },
+    {
+      "id": "CXR3460_IM-1681",
+      "n_sent": 3,
+      "lesion_effect": 6.953875223795573e-07,
+      "control_effect": 6.357828776041666e-07,
+      "lesion_focus": 0.38461538461538464,
+      "control_focus": 0.5625,
+      "abs_shift": 1.8080075581868489e-06,
+      "clean_nll": 0.8079625964164734
+    },
+    {
+      "id": "CXR2784_IM-1220",
+      "n_sent": 5,
+      "lesion_effect": 8.940696716308594e-07,
+      "control_effect": 2.157688140869141e-06,
+      "lesion_focus": 0.43529411764705883,
+      "control_focus": 0.27106227106227104,
+      "abs_shift": 1.0132789611816406e-06,
+      "clean_nll": 0.9555252432823181
+    },
+    {
+      "id": "CXR1425_IM-0272",
+      "n_sent": 4,
+      "lesion_effect": 4.470348358154297e-07,
+      "control_effect": 4.917383193969727e-07,
+      "lesion_focus": 0.41,
+      "control_focus": 0.3218390804597701,
+      "abs_shift": 1.4901161193847656e-06,
+      "clean_nll": 0.7835189551115036
+    },
+    {
+      "id": "CXR779_IM-2321",
+      "n_sent": 3,
+      "lesion_effect": -1.7484029134114583e-06,
+      "control_effect": -1.3709068298339844e-06,
+      "lesion_focus": 0.5,
+      "control_focus": 0.611764705882353,
+      "abs_shift": 1.7484029134114583e-06,
+      "clean_nll": 1.1126741965611775
+    },
+    {
+      "id": "CXR1966_IM-0629",
+      "n_sent": 3,
+      "lesion_effect": 5.563100179036459e-07,
+      "control_effect": -5.265076955159506e-07,
+      "lesion_focus": 0.7307692307692307,
+      "control_focus": 0.47761194029850745,
+      "abs_shift": 1.0331471761067708e-06,
+      "clean_nll": 0.7601956427097321
+    },
+    {
+      "id": "CXR3765_IM-1884",
+      "n_sent": 3,
+      "lesion_effect": 1.0927518208821614e-07,
+      "control_effect": 8.841355641682943e-07,
+      "lesion_focus": 0.5401459854014599,
+      "control_focus": 0.6292134831460674,
+      "abs_shift": 1.3609727223714192e-06,
+      "clean_nll": 0.6362936894098917
+    },
+    {
+      "id": "CXR2686_IM-1158",
+      "n_sent": 3,
+      "lesion_effect": -1.0132789611816406e-06,
+      "control_effect": 1.0331471761067708e-06,
+      "lesion_focus": 0.49572649572649574,
+      "control_focus": 0.6153846153846154,
+      "abs_shift": 2.3245811462402344e-06,
+      "clean_nll": 0.9754187067349752
+    }
+  ]
+}

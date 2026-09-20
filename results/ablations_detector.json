@@ -1,0 +1,37 @@
+{
+  "detector": {
+    "detector proposals": {
+      "BLEU_1": 0.2374,
+      "BLEU_2": 0.1554,
+      "BLEU_3": 0.1044,
+      "BLEU_4": 0.0675,
+      "ROUGE_L": 0.2776,
+      "CIDEr": 0.2182,
+      "METEOR": 0.1325,
+      "unique_preds": 1,
+      "distinct_ratio": 0.0087
+    },
+    "random proposals": {
+      "BLEU_1": 0.3013,
+      "BLEU_2": 0.1945,
+      "BLEU_3": 0.1308,
+      "BLEU_4": 0.0876,
+      "ROUGE_L": 0.276,
+      "CIDEr": 0.4247,
+      "METEOR": 0.1262,
+      "unique_preds": 1,
+      "distinct_ratio": 0.0087
+    },
+    "no regional branch": {
+      "BLEU_1": 0.37,
+      "BLEU_2": 0.2384,
+      "BLEU_3": 0.1679,
+      "BLEU_4": 0.1182,
+      "ROUGE_L": 0.2982,
+      "CIDEr": 0.5034,
+      "METEOR": 0.1785,
+      "unique_preds": 1,
+      "distinct_ratio": 0.0087
+    }
+  }
+}

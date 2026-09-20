@@ -1,0 +1,143 @@
+{
+  "architecture": {
+    "full model": {
+      "BLEU_1": 0.1758,
+      "BLEU_2": 0.1091,
+      "BLEU_3": 0.0704,
+      "BLEU_4": 0.0463,
+      "ROUGE_L": 0.1997,
+      "CIDEr": 0.02,
+      "METEOR": 0.1361
+    },
+    "w/o Hilbert ordering": {
+      "BLEU_1": 0.0723,
+      "BLEU_2": 0.0508,
+      "BLEU_3": 0.0401,
+      "BLEU_4": 0.0303,
+      "ROUGE_L": 0.1975,
+      "CIDEr": 0.297,
+      "METEOR": 0.0821
+    },
+    "w/o autoregressive pre-training": {
+      "BLEU_1": 0.0723,
+      "BLEU_2": 0.0508,
+      "BLEU_3": 0.0401,
+      "BLEU_4": 0.0303,
+      "ROUGE_L": 0.1975,
+      "CIDEr": 0.297,
+      "METEOR": 0.0821
+    },
+    "w/o regional branch": {
+      "BLEU_1": 0.3424,
+      "BLEU_2": 0.2248,
+      "BLEU_3": 0.1575,
+      "BLEU_4": 0.1105,
+      "ROUGE_L": 0.2984,
+      "CIDEr": 0.4684,
+      "METEOR": 0.1736
+    },
+    "w/o Region Enhancement": {
+      "BLEU_1": 0.3424,
+      "BLEU_2": 0.2248,
+      "BLEU_3": 0.1575,
+      "BLEU_4": 0.1105,
+      "ROUGE_L": 0.2984,
+      "CIDEr": 0.4684,
+      "METEOR": 0.1736
+    },
+    "w/o Q-Former": {
+      "BLEU_1": 0.2553,
+      "BLEU_2": 0.1675,
+      "BLEU_3": 0.1116,
+      "BLEU_4": 0.0725,
+      "ROUGE_L": 0.2798,
+      "CIDEr": 0.263,
+      "METEOR": 0.1385
+    }
+  },
+  "ordering": {
+    "random": {
+      "BLEU_1": 0.2776,
+      "BLEU_2": 0.1796,
+      "BLEU_3": 0.123,
+      "BLEU_4": 0.084,
+      "ROUGE_L": 0.2936,
+      "CIDEr": 0.3272,
+      "METEOR": 0.162
+    },
+    "raster": {
+      "BLEU_1": 0.0586,
+      "BLEU_2": 0.0441,
+      "BLEU_3": 0.0356,
+      "BLEU_4": 0.0274,
+      "ROUGE_L": 0.2045,
+      "CIDEr": 0.116,
+      "METEOR": 0.0816
+    },
+    "zorder": {
+      "BLEU_1": 0.1888,
+      "BLEU_2": 0.1249,
+      "BLEU_3": 0.0834,
+      "BLEU_4": 0.0547,
+      "ROUGE_L": 0.2063,
+      "CIDEr": 0.0329,
+      "METEOR": 0.131
+    },
+    "hilbert": {
+      "BLEU_1": 0.309,
+      "BLEU_2": 0.207,
+      "BLEU_3": 0.1444,
+      "BLEU_4": 0.0998,
+      "ROUGE_L": 0.2892,
+      "CIDEr": 0.4906,
+      "METEOR": 0.1453
+    }
+  },
+  "proposals": {
+    "m=10": {
+      "BLEU_1": 0.1,
+      "BLEU_2": 0.0614,
+      "BLEU_3": 0.0403,
+      "BLEU_4": 0.0225,
+      "ROUGE_L": 0.1267,
+      "CIDEr": 0.0039,
+      "METEOR": 0.0473
+    },
+    "m=25": {
+      "BLEU_1": 0.0533,
+      "BLEU_2": 0.0306,
+      "BLEU_3": 0.0196,
+      "BLEU_4": 0.0103,
+      "ROUGE_L": 0.0829,
+      "CIDEr": 0.0003,
+      "METEOR": 0.0498
+    },
+    "m=50": {
+      "BLEU_1": 0.1251,
+      "BLEU_2": 0.0848,
+      "BLEU_3": 0.0584,
+      "BLEU_4": 0.0388,
+      "ROUGE_L": 0.1636,
+      "CIDEr": 0.0135,
+      "METEOR": 0.0808
+    },
+    "m=75": {
+      "BLEU_1": 0.2449,
+      "BLEU_2": 0.1424,
+      "BLEU_3": 0.0815,
+      "BLEU_4": 0.0477,
+      "ROUGE_L": 0.28,
+      "CIDEr": 0.3388,
+      "METEOR": 0.0943
+    },
+    "m=100": {
+      "BLEU_1": 0.2948,
+      "BLEU_2": 0.194,
+      "BLEU_3": 0.136,
+      "BLEU_4": 0.0966,
+      "ROUGE_L": 0.2951,
+      "CIDEr": 0.4277,
+      "METEOR": 0.1678
+    }
+  }
+}

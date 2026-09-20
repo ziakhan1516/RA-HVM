@@ -1,0 +1,28 @@
+# RA-HVM. Tested in the `torch_gpu` conda env: Python 3.10, torch 2.9.0+cu126, RTX 4070.
+torch>=2.1
+torchvision>=0.16
+transformers>=4.40
+huggingface_hub>=0.23
+einops>=0.7
+timm>=0.9
+pyyaml>=6.0
+pandas>=2.0
+pyarrow>=14.0
+pillow>=10.0
+numpy>=1.24
+pycocoevalcap>=1.2      # BLEU / METEOR / ROUGE-L / CIDEr (METEOR needs a JRE)
+pytest>=7.0
+
+# Optional -- the clinical metrics of Sec. 3.3; each pulls in extra models.
+# bert-score>=0.3.13
+# radgraph>=0.1.2
+# RaTEScore>=0.4
+
+# Optional -- CUDA selective-scan kernels. These do NOT build on Windows (causal-conv1d
+# needs an nvcc matching the torch CUDA build). RA-HVM falls back to its own pure-PyTorch
+# scan automatically, so these are a speed-up, never a requirement.
+# causal-conv1d>=1.2
+# mamba-ssm>=2.0
+
+# Optional -- only for scripts/train_detector_vindr.py when VinDr ships DICOM.
+# pydicom>=2.4

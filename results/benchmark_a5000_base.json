@@ -1,0 +1,22 @@
+{
+  "device": "NVIDIA RTX A5000",
+  "params_M": {
+    "backbone": 80.1,
+    "detector": 38.4,
+    "region_enhance": 12.6,
+    "qformer": 120.4,
+    "gpt2": 124.4
+  },
+  "params_total_M": 486.7,
+  "params_trainable_M": 174.0,
+  "latency_encode_ms": 94.29,
+  "throughput_img_s": 10.6,
+  "peak_mem_inference_GB": 2.07,
+  "backbone_FLOPs_G": 16.2,
+  "FLOPs_source": "fvcore",
+  "visual_to_prefix_FLOPs_G": 47.64,
+  "latency_end_to_end_ms": 662.3,
+  "e2e_report_tokens": 50,
+  "peak_mem_e2e_GB": 2.17,
+  "backbone_size": "base"
+}

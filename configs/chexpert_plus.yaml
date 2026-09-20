@@ -1,0 +1,70 @@
+# Paper settings for IU X-Ray (Sec. 3.1-3.2): HO-VMamba-Large, R2Gen 7:1:2 split.
+# Needs the R2Gen IU X-Ray release (annotation.json + images) -- not downloaded here.
+name: rahvm_chexpert_plus
+
+data:
+  type: r2gen
+  ann_path: data/chexpert_plus/annotation.json
+  image_root: data/chexpert_plus/images
+  image_size: 224
+  num_images: 1          # IU X-Ray pairs a frontal and a lateral view
+  max_words: 100
+
+model:
+  size: large            # HO-VMamba-Large: d=1024, depth=24
+  image_size: 224
+  patch_size: 16
+  patch_order: hilbert
+  scan_backend: auto
+  grad_checkpointing: true    # required for 'large' on a single 12GB card
+  backbone_ckpt: checkpoints/pretrained/arm/ARM-PT-L.pth
+  detector_ckpt: checkpoints/pretrained/detector_vindr_resnet34.pth
+  bert_dir: checkpoints/pretrained/bert-base-uncased
+  clinicalbert_dir: checkpoints/pretrained/Bio_ClinicalBERT
+  gpt2_dir: checkpoints/pretrained/gpt2
+  num_proposals: 50
+  region_heads: 8
+  fusion_width: 512
+  embed_dim: 256
+  max_txt_len: 100
+  use_regional: true
+  use_region_enhancement: true
+  use_qformer: true
+  freeze_backbone: true
+  freeze_gpt2_body: true
+
+stage1:                  # 150 epochs, AdamW lr 1e-5, wd 0.05, batch 128, cosine, 5 warmup
+  epochs: 150
+  lr: 1.0e-5
+  weight_decay: 0.05
+  warmup_epochs: 5
+  batch_size: 128
+  amp: true
+  clip_grad: 1.0
+  out_dir: checkpoints/runs/chexpert_plus/stage1
+
+representation:          # 25 epochs, AdamW lr 1e-4, wd 0.01, b1 0.9 b2 0.999, 1000 warmup
+  epochs: 25
+  lr: 1.0e-4
+  weight_decay: 0.01
+  beta1: 0.9
+  beta2: 0.999
+  warmup_steps: 1000
+  batch_size: 32
+  num_query_token: 16
+  amp: true
+  clip_grad: 1.0
+  out_dir: checkpoints/runs/chexpert_plus/representation
+
+generation:              # 20 epochs, AdamW lr 1e-3, batch 36, cosine, 1000 warmup
+  epochs: 20
+  lr: 1.0e-3
+  weight_decay: 0.01
+  warmup_steps: 1000
+  batch_size: 36
+  num_query_token: 64
+  max_new_tokens: 90    # CheXpert Plus
+  num_beams: 3
+  amp: true
+  clip_grad: 1.0
+  out_dir: checkpoints/runs/chexpert_plus/generation
