@@ -1,0 +1,129 @@
+% Response to the meta-review — Submission 1607 (RA-HVM)
+% Compile: pdflatex meta_response.tex
+\documentclass[10pt]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\renewcommand{\arraystretch}{1.05}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\pagestyle{plain}
+
+\title{\vspace{-1.4cm}\textbf{Response to the Meta-Review --- Submission 1607}\\[2pt]
+\large Region-Aware Hilbert-Ordered Vision Mamba for Radiology Report Generation}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.2cm}
+
+We thank the Area Chair for the careful summary and for taking the reviewers' points into
+account. Both suggested revisions are ones we acted on during the response period, and both are
+already implemented in the revised manuscript. We summarise the concrete changes below.
+
+\section*{Revision 1 --- Distinguishing adopted components from our contributions}
+
+Sec.~2 now opens with an explicit statement of provenance, and a new table separates what we
+adopt from what we propose.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{2.9cm}p{2.7cm}p{10cm}@{}}
+\toprule
+\textbf{Component} & \textbf{Adopted from} & \textbf{What RA-HVM changes} \\
+\midrule
+Unidirectional AR visual pre-training & ARM; MambaXray-VL &
+ARM predicts $4\times4$ patch \emph{clusters in raster order}, and MambaXray-VL inherits this. We
+order patches along a \textbf{generalized Hilbert curve}, so every contiguous window of the causal
+scan is a compact 2-D region (16-token window: bbox diameter 5.8 patches vs 14.0 for raster). \\
+Q-Former alignment; ITC/ITM/ITG; two-phase schedule & BLIP-2 &
+Adopted unchanged and now labelled as adopted. What is new is \emph{what the queries read}: a fused
+sequence of Hilbert-ordered global tokens ($N{=}196$) \textbf{and} $m{=}50$ enhanced region
+tokens. \\
+Region-guided generation & RGRG; AlignTransformer; PPKED &
+RGRG requires anatomical box supervision during training and decodes regions independently;
+AlignTransformer and PPKED need disease-tag or knowledge supervision. RA-HVM needs no region
+annotation at generation time, and its Region Enhancement (MHSA over proposals $\oplus$ residual
+MLP, Eq.~5--6) models inter-region dependencies \textbf{before} the bridge. \\
+Global--local integration & --- &
+Token-level fusion \emph{before} the Q-Former, so each learned query selects global or local
+evidence, rather than late fusion of pooled vectors. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Accordingly, our claimed contributions are (i)~Hilbert-ordered autoregressive pre-training for
+radiology, (ii)~the detector-guided Region Enhancement with pre-bridge token fusion, and
+(iii)~their integration. The Q-Former and its three objectives are credited to BLIP-2 throughout,
+and the related-work section now contrasts RA-HVM with region-guided methods by supervision
+requirement rather than by architecture alone.
+
+\section*{Revision 2 --- Direct evaluation of entity-to-region grounding}
+
+We replaced the qualitative saliency argument with a controlled occlusion experiment. Region masks
+come from an \textbf{independent} chest X-ray anatomy segmenter (torchxrayvision PSPNet, 14
+structures) that RA-HVM never sees, so regions are not defined by our own detector. For each test
+study with a frontal view we measure the change in teacher-forced NLL of every report sentence
+under pixel-exact occlusion, with a \textbf{size-matched control region} (equal pixel count, zero
+overlap) and paired bootstrap confidence intervals.
+
+\begin{center}\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Contrast: own region $-$ size-matched other region ($\Delta$NLL) & $n$ & Effect [95\% CI] & $p$ \\
+\midrule
+Whole image blanked (does the decoder use the image?) & 587 & $+0.008$ [$+0.005$, $+0.011$] & ${<}0.001$ \\
+\textbf{Crossover interaction} (region $\times$ sentence type) & 501 & $\mathbf{+0.007}$ [$+0.003$, $+0.011$] & \textbf{0.003} \\
+Lung sentences & 503 & $+0.006$ [$+0.003$, $+0.009$] & ${<}0.001$ \\
+Abnormal cardiac findings & 62 & $\mathbf{+0.035}$ [$+0.020$, $+0.053$] & ${<}\mathbf{0.001}$ \\
+Normal cardiac statements & 503 & $+0.001$ [$-0.003$, $+0.004$] & 0.75 \\
+Abnormal lung findings & 116 & $-0.009$ [$-0.014$, $-0.004$] & ${<}0.001$ \\
+Laterality: same side $-$ contralateral zone & 102 & $+0.002$ [$-0.011$, $+0.016$] & 0.75 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+The region $\times$ sentence-type interaction is significant: lung content depends on lung pixels,
+and abnormal cardiac findings depend on cardiomediastinal pixels (NLL worsens in 76\% of those 62
+studies). We also report, in the paper, the contrasts that do \textbf{not} support region
+specificity --- abnormal lung findings respond more to cardiomediastinal occlusion, as many are
+perihilar or basal, and there is no left/right specificity. We have therefore tempered the claim
+in the abstract and introduction from ``attribute findings to the correct anatomical regions'' to
+``condition generation on localized regional evidence, verified by controlled occlusion''. The
+protocol, both result tables and the negative findings are in the revised paper, and the script is
+in the released code.
+
+\section*{Further corrections made in the same revision}
+\begin{itemize}
+\item \textbf{Table~6 (cost) corrected.} Re-measured on a single RTX A5000: 375.9\,M parameters at
+inference (174.0\,M trainable) and 47.6\,GFLOPs for the visual pathway, against the previously
+reported 87\,M\,/\,10.1\,G. We no longer describe RA-HVM as lighter than GPT-based baselines and
+state the dual-branch overhead in the Limitations.
+\item \textbf{Significance testing added throughout.} Paired bootstrap against R2Gen retrained on
+the identical split: RadGraph-F1 $+0.059$ [$+0.043$, $+0.077$], CheXbert-14 micro precision
+$+0.233$ and recall $+0.273$ (all $p<0.001$); CIDEr is \emph{not} significantly different
+($p=0.34$) and is marked as such. Disease-label precision/recall are now reported, with the caveat
+that both systems have low recall on the five key pathologies on IU X-Ray.
+\item \textbf{Ordering study added} (Stage-1 pre-training per ordering), reported together with the
+measured seed spread: it supports Hilbert over unstructured orderings but does not separate Hilbert
+from raster at this scale, and the stronger claim has been withdrawn.
+\item \textbf{Table~4 renamed} a sensitivity analysis; $m=25/50/100$ lies within seed noise.
+\item \textbf{Fig.~1 corrected} (the ``Memory-Driven Layer'' label and the down-sampling blocks do
+not correspond to the method as described in Sec.~2.1.4 and Eq.~7).
+\item \textbf{Code released} with all three stages, the full evaluation suite, the grounding tests,
+bootstrap significance and every ablation reported in the response.
+\end{itemize}
+
+\section*{Committed for the camera-ready}
+
+RadGraph-F1, RaTEScore and CheXbert precision/recall/F1 on MIMIC-CXR and CheXpert Plus (both
+require credentialed access, now in progress), and the multi-seed, full-schedule version of the
+ordering study.
+
+\vspace{0.4em}
+We are grateful to the Area Chair and reviewers; their requests led us to correct a cost table, add
+significance testing everywhere, and replace a qualitative grounding claim with a controlled
+experiment whose negative results we also report.
+
+\end{document}
