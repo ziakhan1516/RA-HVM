@@ -37,9 +37,14 @@ ARM predicts $4\times4$ patch \emph{clusters in raster order}, and MambaXray-VL 
 order patches along a \textbf{generalized Hilbert curve}, so every contiguous window of the causal
 scan is a compact 2-D region (16-token window: bbox diameter 5.8 patches vs 14.0 for raster). \\
 Q-Former alignment; ITC/ITM/ITG; two-phase schedule & BLIP-2 &
-Adopted unchanged and now labelled as adopted. What is new is \emph{what the queries read}: a fused
-sequence of Hilbert-ordered global tokens ($N{=}196$) \textbf{and} $m{=}50$ enhanced region
-tokens. \\
+The bridge and the three objectives are adopted and credited as such. Three concrete differences:
+(i)~\emph{what the queries read} --- a fused sequence of Hilbert-ordered global tokens
+($N{=}196$) \textbf{and} $m{=}50$ enhanced region tokens, not a single ViT grid; (ii)~the
+\textbf{text side is a frozen ClinicalBERT} encoder for $L_{\mathrm{ITC}}$/$L_{\mathrm{ITM}}$,
+where BLIP-2 uses the Q-Former's own text transformer; (iii)~the query set is
+\textbf{transferred $16\rightarrow64$} between the two phases (BLIP-2 keeps 32), and
+$L_{\mathrm{ITG}}$ conditions a GPT-2 decoder through a prefix projection with only the LM head
+trained. \\
 Region-guided generation & RGRG; AlignTransformer; PPKED &
 RGRG requires anatomical box supervision during training and decodes regions independently;
 AlignTransformer and PPKED need disease-tag or knowledge supervision. RA-HVM needs no region
