@@ -1,0 +1,80 @@
+diff --git a/main_train.py b/main_train.py
+index 8cf39b7..6b2bdcf 100644
+--- a/main_train.py
++++ b/main_train.py
+@@ -80,6 +80,8 @@ def parse_agrs():
+ 
+     # Others
+     parser.add_argument('--seed', type=int, default=9233, help='.')
++    parser.add_argument('--eval_period', type=int, default=1, help='validate every k epochs.')
++    parser.add_argument('--skip_test', type=int, default=0, help='never score test during training.')
+     parser.add_argument('--resume', type=str, help='whether to resume the training from existing checkpoints.')
+ 
+     args = parser.parse_args()
+diff --git a/modules/metrics.py b/modules/metrics.py
+index 736a3fa..eb1a559 100644
+--- a/modules/metrics.py
++++ b/modules/metrics.py
+@@ -17,7 +17,7 @@ def compute_scores(gts, res):
+     # Set up scorers
+     scorers = [
+         (Bleu(4), ["BLEU_1", "BLEU_2", "BLEU_3", "BLEU_4"]),
+-        (Meteor(), "METEOR"),
++        # (Meteor(), "METEOR"),  # RA-HVM patch: bundled Java bridge breaks; scored later
+         (Rouge(), "ROUGE_L")
+     ]
+     eval_res = {}
+diff --git a/modules/trainer.py b/modules/trainer.py
+index 64fdd0f..095bb2f 100644
+--- a/modules/trainer.py
++++ b/modules/trainer.py
+@@ -52,6 +52,10 @@ class BaseTrainer(object):
+         not_improved_count = 0
+         for epoch in range(self.start_epoch, self.epochs + 1):
+             result = self._train_epoch(epoch)
++            if result.pop('skipped', False):          # RA-HVM patch: no validation this epoch
++                print('\tepoch {:3d} train_loss {:.4f} (not validated)'.format(
++                    epoch, result['train_loss']), flush=True)
++                continue
+ 
+             # save logged informations into log dict
+             log = {'epoch': epoch}
+@@ -108,8 +112,9 @@ class BaseTrainer(object):
+             record_table = pd.DataFrame()
+         else:
+             record_table = pd.read_csv(record_path)
+-        record_table = record_table.append(self.best_recorder['val'], ignore_index=True)
+-        record_table = record_table.append(self.best_recorder['test'], ignore_index=True)
++        record_table = pd.concat([record_table, pd.DataFrame([self.best_recorder['val'],
++                                                              self.best_recorder['test']])],
++                                 ignore_index=True)
+         record_table.to_csv(record_path, index=False)
+ 
+     def _prepare_device(self, n_gpu_use):
+@@ -201,6 +206,14 @@ class Trainer(BaseTrainer):
+             self.optimizer.step()
+         log = {'train_loss': train_loss / len(self.train_dataloader)}
+ 
++        # RA-HVM rebuttal patch: validate every `eval_period` epochs and never score the test
++        # split during training, so model selection uses the validation set only.
++        period = getattr(self.args, 'eval_period', 1)
++        if epoch % period != 0 and epoch != self.epochs:
++            self.lr_scheduler.step()
++            log['skipped'] = True
++            return log
++
+         self.model.eval()
+         with torch.no_grad():
+             val_gts, val_res = [], []
+@@ -216,6 +229,11 @@ class Trainer(BaseTrainer):
+                                        {i: [re] for i, re in enumerate(val_res)})
+             log.update(**{'val_' + k: v for k, v in val_met.items()})
+ 
++        if getattr(self.args, 'skip_test', 0):
++            log[self.mnt_metric_test] = -1.0
++            self.lr_scheduler.step()
++            return log
++
+         self.model.eval()
+         with torch.no_grad():
+             test_gts, test_res = [], []

@@ -1,7 +1,7 @@
 # RA-HVM — Region-Aware Hilbert-Ordered Vision Mamba for Radiology Report Generation
 
-Reference implementation of *Region-Aware Hilbert-Ordered Vision Mamba for Radiology Report
-Generation*. RA-HVM generates the **Findings** section of a chest X-ray report from three
+Implementation of *Region-Aware Hilbert-Ordered Vision Mamba for Radiology Report Generation*, with
+the configurations and measured outputs of the controlled experiments. RA-HVM generates the **Findings** section of a chest X-ray report from three
 complementary signals:
 
 1. **HO-VMamba** — image patches reordered along a generalized Hilbert curve and encoded by
@@ -18,12 +18,19 @@ X-ray ─┬─► patch embed ─► Hilbert reorder ─► VSS blocks ──�
        └─► Faster R-CNN (frozen) ─► RoI pool ─► Region Enhance ─► Z_r ─────┘
 ```
 
+**Which results come from this code?** The article reports two settings. The *controlled* setting
+(Tables 3–5, 7, 8, S3, S4, S6 and S10) was produced with this repository, and
+[`results/README.md`](results/README.md) links each table to its files. The *full-schedule* setting
+(Tables 1, 2, 6, S5, S7 and S9) comes from an earlier code base that is not included. This
+implementation was written from the description of the method and does not reach those scores: BLEU-4
+on IU X-Ray is 0.156 here and 0.231 there.
+
 ---
 
 ## 1. Installation
 
 ```bash
-git clone <this repo> && cd EACL-2026
+git clone https://github.com/ziakhan1516/RA-HVM.git && cd RA-HVM
 python -m venv .venv && source .venv/bin/activate      # Python 3.10+
 pip install -r requirements.txt
 ```
@@ -90,8 +97,11 @@ python scripts/train_rahvm.py --config configs/iu_xray_final.yaml --stage genera
     --resume checkpoints/runs/iu_xray_final/representation/rahvm_representation_best.pth
 ```
 
-`configs/iu_xray_final.yaml` uses the Stage-1 backbone and the lesion-trained detector; use
-`configs/iu_xray_full.yaml` for the ImageNet-initialised variant (no Stage 1 required).
+| Article | Configuration file | Backbone | Detector |
+|---|---|---|---|
+| Configuration A | `configs/iu_xray_full.yaml` | released ARM weights, no Stage 1 | no lesion training |
+| Configuration B | `configs/iu_xray_final.yaml` | Stage 1 on IU X-Ray (30 epochs) | trained on ChestX-Det |
+| A with the lesion-trained detector | `configs/iu_xray_cxdet.yaml` | released ARM weights | trained on ChestX-Det |
 
 Everything after Stage 2 in one command (generation → evaluation → grounding → significance):
 
@@ -120,6 +130,20 @@ envs/metrics/bin/python scripts/score_predictions.py --pred runs/test_prediction
 python scripts/significance.py --pred runs/test_predictions.json --iters 1000 --normalize
 envs/metrics/bin/python scripts/clinical_significance.py --pred runs/test_predictions.json
 ```
+
+The generated reports of all our runs are in `results/predictions/`. To score them without training
+anything, add the reference reports from your own copy of IU X-Ray:
+
+```bash
+python scripts/fill_references.py --runs config_A r2gen            # -> runs/predictions/
+python scripts/significance.py --pred runs/predictions/config_A.json \
+    --compare runs/predictions/r2gen.json --iters 1000 --normalize
+envs/metrics/bin/python scripts/per_disease_report.py --pred runs/predictions/config_A.json \
+    --compare runs/predictions/r2gen.json --names RA-HVM R2Gen --out runs/per_disease.json
+python scripts/view_check.py       # frontal and lateral inputs; needs no data
+```
+
+The R2Gen baseline is described in [`baselines/r2gen`](baselines/r2gen/README.md).
 
 `--normalize` applies the R2Gen text normalisation (lowercase, punctuation stripped except
 ".") so scores are comparable with published IU X-Ray baselines.
@@ -165,9 +189,16 @@ python scripts/benchmark.py --config configs/iu_xray_full.yaml --iters 100
 python scripts/analyze_ordering.py       # training-free Hilbert/raster/Z-order geometry
 ```
 
-Run-to-run variance is not negligible on IU X-Ray: three seeds of the identical configuration
-span 0.021 validation ITG and 0.037 BLEU-4. Compare any ablation against that spread (add
-`--seed`).
+Run-to-run variance is not negligible on IU X-Ray: in the seven settings that we repeated with three
+seeds, BLEU-4 differed by 0.027 to 0.056 between seeds of the same setting. Compare any ablation
+against that spread:
+
+```bash
+bash scripts/run_seed_replicates.sh      # 21 runs; needs run_ordering.sh hilbert and raster first
+python scripts/aggregate_seeds.py        # means, SDs and Welch t-tests from results/run_summary.json
+```
+
+In these runs, neither Hilbert ordering nor the regional branch improved the scores (Table 7).
 
 ## 8. Repository layout
 
@@ -177,8 +208,9 @@ rahvm/engine/     training loops, evaluation, mode-collapse and visual-dependenc
 rahvm/data/       IU X-Ray / R2Gen-json / parquet datasets, R2Gen report cleaning
 rahvm/utils/      generalized Hilbert ordering, metrics
 scripts/          data prep, the three stages, evaluation, grounding, ablations, benchmarks
-configs/          IU X-Ray (small / full / final / stage 1), MIMIC-CXR, CheXpert Plus
-results/          measured JSON outputs behind the reported numbers
+configs/          IU X-Ray (small / full / final / cxdet / stage 1), MIMIC-CXR, CheXpert Plus
+baselines/        changes to R2Gen and its prediction script
+results/          measured outputs of the controlled setting, with the generated reports of every run
 tests/            unit tests (ordering bijectivity, scan correctness, causality, shapes)
 ```
 
@@ -188,7 +220,11 @@ tests/            unit tests (ordering bijectivity, scan correctness, causality,
   `distinct_ratio`, which `evaluate.py` reports: undertrained report generators collapse onto
   one template sentence while BLEU/CIDEr still look plausible.
 * The detector is trained on ChestX-Det here, not VinDr-CXR (credentialed); detector mAP and
-  any downstream regional numbers differ from the paper accordingly.
+  any downstream regional numbers differ from the full-schedule setting accordingly.
+* RA-HVM reads the first listed image of a study (`num_images: 1`). In 57 of the 590 test studies this is
+  a lateral view; see `scripts/view_check.py`.
+* In configuration A, 47 distinct reports were generated for the 590 test studies, and most abnormal
+  findings were missed (Table 4). This code is for research and must not be used for diagnosis.
 * MIMIC-CXR and CheXpert Plus configs are provided, but both datasets require credentialed
   access and are not downloaded by this repository.
 

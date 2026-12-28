@@ -4,10 +4,10 @@ __pycache__/
 *.pth
 *.pt
 *.log
-data/
-checkpoints/
-runs/
-envs/
-.venv/
+/data/
+/checkpoints/
+/runs/
+/envs/
+/.venv/
 
 latex/*.aux
