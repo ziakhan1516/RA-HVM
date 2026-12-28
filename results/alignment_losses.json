@@ -1,0 +1,257 @@
+{
+ "note": "Representation learning, selected checkpoint = lowest total validation loss. guessing = loss of a model that ignores its input: matching has one matched and two mismatched pairs per study; contrastive is averaged over nine validation batches of 32 and one of 8.",
+ "guessing": {
+  "matching": 0.6365141682948128,
+  "contrastive": 3.327106466687737
+ },
+ "runs": {
+  "config_A": {
+   "epochs": 25,
+   "selected_epoch": 10,
+   "val_matching_loss": 0.6368,
+   "val_contrastive_loss": 3.1123,
+   "train_matching_loss_last_epoch": 0.6017,
+   "train_contrastive_loss_last_epoch": 2.2446
+  },
+  "config_A_lesion_detector": {
+   "epochs": 25,
+   "selected_epoch": 6,
+   "val_matching_loss": 0.6367,
+   "val_contrastive_loss": 3.1383,
+   "train_matching_loss_last_epoch": 0.4742,
+   "train_contrastive_loss_last_epoch": 1.8669
+  },
+  "config_B": {
+   "epochs": 25,
+   "selected_epoch": 5,
+   "val_matching_loss": 0.6366,
+   "val_contrastive_loss": 3.1681,
+   "train_matching_loss_last_epoch": 0.6368,
+   "train_contrastive_loss_last_epoch": 2.3764
+  },
+  "ordering/hilbert_seed42": {
+   "epochs": 12,
+   "selected_epoch": 6,
+   "val_matching_loss": 0.6365,
+   "val_contrastive_loss": 3.1773,
+   "train_matching_loss_last_epoch": 0.6368,
+   "train_contrastive_loss_last_epoch": 3.0085
+  },
+  "ordering/hilbert_seed7": {
+   "epochs": 12,
+   "selected_epoch": 4,
+   "val_matching_loss": 0.6235,
+   "val_contrastive_loss": 3.2264,
+   "train_matching_loss_last_epoch": 0.5591,
+   "train_contrastive_loss_last_epoch": 3.0375
+  },
+  "ordering/hilbert_seed123": {
+   "epochs": 12,
+   "selected_epoch": 4,
+   "val_matching_loss": 0.6353,
+   "val_contrastive_loss": 3.1691,
+   "train_matching_loss_last_epoch": 0.5916,
+   "train_contrastive_loss_last_epoch": 3.0193
+  },
+  "ordering/raster_seed42": {
+   "epochs": 12,
+   "selected_epoch": 5,
+   "val_matching_loss": 0.6366,
+   "val_contrastive_loss": 3.1668,
+   "train_matching_loss_last_epoch": 0.621,
+   "train_contrastive_loss_last_epoch": 3.0215
+  },
+  "ordering/raster_seed7": {
+   "epochs": 12,
+   "selected_epoch": 6,
+   "val_matching_loss": 0.6331,
+   "val_contrastive_loss": 3.2318,
+   "train_matching_loss_last_epoch": 0.5915,
+   "train_contrastive_loss_last_epoch": 2.9976
+  },
+  "ordering/raster_seed123": {
+   "epochs": 12,
+   "selected_epoch": 4,
+   "val_matching_loss": 0.6356,
+   "val_contrastive_loss": 3.1796,
+   "train_matching_loss_last_epoch": 0.5985,
+   "train_contrastive_loss_last_epoch": 3.0097
+  },
+  "ordering/zorder_seed42": {
+   "epochs": 12,
+   "selected_epoch": 5,
+   "val_matching_loss": 0.6355,
+   "val_contrastive_loss": 3.1688,
+   "train_matching_loss_last_epoch": 0.5947,
+   "train_contrastive_loss_last_epoch": 3.0337
+  },
+  "ordering/random_seed42": {
+   "epochs": 12,
+   "selected_epoch": 5,
+   "val_matching_loss": 0.6367,
+   "val_contrastive_loss": 3.1686,
+   "train_matching_loss_last_epoch": 0.6363,
+   "train_contrastive_loss_last_epoch": 3.001
+  },
+  "variants/full_seed42": {
+   "epochs": 12,
+   "selected_epoch": 8,
+   "val_matching_loss": 0.6273,
+   "val_contrastive_loss": 3.137,
+   "train_matching_loss_last_epoch": 0.6024,
+   "train_contrastive_loss_last_epoch": 3.0211
+  },
+  "variants/full_seed7": {
+   "epochs": 12,
+   "selected_epoch": 8,
+   "val_matching_loss": 0.6367,
+   "val_contrastive_loss": 3.1149,
+   "train_matching_loss_last_epoch": 0.637,
+   "train_contrastive_loss_last_epoch": 3.0804
+  },
+  "variants/full_seed123": {
+   "epochs": 12,
+   "selected_epoch": 9,
+   "val_matching_loss": 0.6337,
+   "val_contrastive_loss": 3.0881,
+   "train_matching_loss_last_epoch": 0.6168,
+   "train_contrastive_loss_last_epoch": 3.0651
+  },
+  "variants/no_regional_seed42": {
+   "epochs": 12,
+   "selected_epoch": 12,
+   "val_matching_loss": 0.6306,
+   "val_contrastive_loss": 3.1286,
+   "train_matching_loss_last_epoch": 0.6222,
+   "train_contrastive_loss_last_epoch": 3.1638
+  },
+  "variants/no_regional_seed7": {
+   "epochs": 12,
+   "selected_epoch": 11,
+   "val_matching_loss": 0.6367,
+   "val_contrastive_loss": 3.1344,
+   "train_matching_loss_last_epoch": 0.6367,
+   "train_contrastive_loss_last_epoch": 3.0955
+  },
+  "variants/no_regional_seed123": {
+   "epochs": 12,
+   "selected_epoch": 9,
+   "val_matching_loss": 0.6297,
+   "val_contrastive_loss": 3.1336,
+   "train_matching_loss_last_epoch": 0.5968,
+   "train_contrastive_loss_last_epoch": 3.0739
+  },
+  "variants/no_region_enhancement_seed42": {
+   "epochs": 12,
+   "selected_epoch": 11,
+   "val_matching_loss": 0.6367,
+   "val_contrastive_loss": 3.0859,
+   "train_matching_loss_last_epoch": 0.6369,
+   "train_contrastive_loss_last_epoch": 3.1106
+  },
+  "variants/no_region_enhancement_seed7": {
+   "epochs": 12,
+   "selected_epoch": 12,
+   "val_matching_loss": 0.6367,
+   "val_contrastive_loss": 3.1172,
+   "train_matching_loss_last_epoch": 0.6368,
+   "train_contrastive_loss_last_epoch": 3.1041
+  },
+  "variants/no_region_enhancement_seed123": {
+   "epochs": 12,
+   "selected_epoch": 11,
+   "val_matching_loss": 0.6365,
+   "val_contrastive_loss": 3.1294,
+   "train_matching_loss_last_epoch": 0.6355,
+   "train_contrastive_loss_last_epoch": 3.0835
+  },
+  "variants/random_boxes_seed42": {
+   "epochs": 12,
+   "selected_epoch": 9,
+   "val_matching_loss": 0.6368,
+   "val_contrastive_loss": 3.1003,
+   "train_matching_loss_last_epoch": 0.6366,
+   "train_contrastive_loss_last_epoch": 2.9945
+  },
+  "variants/random_boxes_seed7": {
+   "epochs": 12,
+   "selected_epoch": 12,
+   "val_matching_loss": 0.6367,
+   "val_contrastive_loss": 3.1183,
+   "train_matching_loss_last_epoch": 0.6365,
+   "train_contrastive_loss_last_epoch": 3.0149
+  },
+  "variants/random_boxes_seed123": {
+   "epochs": 12,
+   "selected_epoch": 9,
+   "val_matching_loss": 0.6269,
+   "val_contrastive_loss": 3.1289,
+   "train_matching_loss_last_epoch": 0.5914,
+   "train_contrastive_loss_last_epoch": 3.0043
+  },
+  "variants/lesion_detector_seed42": {
+   "epochs": 12,
+   "selected_epoch": 6,
+   "val_matching_loss": 0.6368,
+   "val_contrastive_loss": 3.1456,
+   "train_matching_loss_last_epoch": 0.6364,
+   "train_contrastive_loss_last_epoch": 2.8395
+  },
+  "variants/lesion_detector_seed7": {
+   "epochs": 12,
+   "selected_epoch": 7,
+   "val_matching_loss": 0.6368,
+   "val_contrastive_loss": 3.2056,
+   "train_matching_loss_last_epoch": 0.6366,
+   "train_contrastive_loss_last_epoch": 2.8745
+  },
+  "variants/lesion_detector_seed123": {
+   "epochs": 12,
+   "selected_epoch": 4,
+   "val_matching_loss": 0.6331,
+   "val_contrastive_loss": 3.1494,
+   "train_matching_loss_last_epoch": 0.5754,
+   "train_contrastive_loss_last_epoch": 2.8669
+  },
+  "variants/m25_seed42": {
+   "epochs": 12,
+   "selected_epoch": 9,
+   "val_matching_loss": 0.6368,
+   "val_contrastive_loss": 3.0947,
+   "train_matching_loss_last_epoch": 0.6366,
+   "train_contrastive_loss_last_epoch": 3.0488
+  },
+  "variants/m100_seed42": {
+   "epochs": 12,
+   "selected_epoch": 9,
+   "val_matching_loss": 0.6365,
+   "val_contrastive_loss": 3.1292,
+   "train_matching_loss_last_epoch": 0.6366,
+   "train_contrastive_loss_last_epoch": 3.0306
+  },
+  "variants/loss_itcitm_x0.5_seed42": {
+   "epochs": 12,
+   "selected_epoch": 11,
+   "val_matching_loss": 0.6249,
+   "val_contrastive_loss": 3.1234,
+   "train_matching_loss_last_epoch": 0.5838,
+   "train_contrastive_loss_last_epoch": 3.0981
+  },
+  "variants/loss_itcitm_x2_seed42": {
+   "epochs": 12,
+   "selected_epoch": 9,
+   "val_matching_loss": 0.6368,
+   "val_contrastive_loss": 3.1154,
+   "train_matching_loss_last_epoch": 0.6366,
+   "train_contrastive_loss_last_epoch": 2.9505
+  },
+  "variants/saliency_seed42": {
+   "epochs": 12,
+   "selected_epoch": 9,
+   "val_matching_loss": 0.6365,
+   "val_contrastive_loss": 3.1333,
+   "train_matching_loss_last_epoch": 0.6366,
+   "train_contrastive_loss_last_epoch": 3.0545
+  }
+ }
+}

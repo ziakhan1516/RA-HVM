@@ -8,6 +8,7 @@ All files here come from the code in this repository (controlled setting, IU X-R
 | Table 4, Table S4 | Normal and abnormal studies, results per label | `per_disease_iu_xray.json` | `per_disease_report.py` |
 | Table 5 | Grounding | `grounding_config_A.json`, `grounding_config_B.json` | `anatomical_grounding.py --mode mask` |
 | Table 7, Table S6 | Three seeds | `seed_replicates.json`, `run_summary.json` | `run_seed_replicates.sh`, `aggregate_seeds.py` |
+| Section 3.7 | Image–report alignment | `alignment_losses.json` (all runs), `alignment_check_config_*.json` | `alignment_check.py` |
 | Table 8 | Single-run sensitivity | `run_summary.json` | `run_variants.sh`, `run_ordering.sh` |
 | Table S3 | View of the first image | `views/` | `view_check.py` |
 | Table S8 | Geometry of the orderings | – | `analyze_ordering.py` |

@@ -1,0 +1,17 @@
+{
+ "n": 590,
+ "ckpt": "rahvm_representation_best.pth",
+ "negatives_per_study": 5,
+ "matching_auc": 0.5157874174087905,
+ "matching_auc_ci95": [
+  0.4970692904337834,
+  0.5337944627980465
+ ],
+ "match_probability_matched": 0.33874139189720154,
+ "match_probability_mismatched": 0.3384703993797302,
+ "own_report_percentile": 60.84334963666737,
+ "own_report_percentile_ci95": [
+  58.61026988844165,
+  63.10705745720776
+ ]
+}

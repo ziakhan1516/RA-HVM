@@ -200,6 +200,15 @@ python scripts/aggregate_seeds.py        # means, SDs and Welch t-tests from res
 
 In these runs, neither Hilbert ordering nor the regional branch improved the scores (Table 7).
 
+**Known problem: the alignment phase.** In all 31 runs, the validation matching loss stayed at the value of
+a model that ignores its input (0.637), and on the test set the matching head separated matched from
+mismatched image–report pairs with an AUC of only 0.51 to 0.58 (0.5 is guessing). Check this before training the report generator:
+
+```bash
+python scripts/alignment_check.py --config configs/iu_xray_full.yaml \
+    --ckpt checkpoints/runs/iu_xray/representation/rahvm_representation_best.pth
+```
+
 ## 8. Repository layout
 
 ```
