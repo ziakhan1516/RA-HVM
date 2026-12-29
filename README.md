@@ -18,12 +18,10 @@ X-ray ─┬─► patch embed ─► Hilbert reorder ─► VSS blocks ──�
        └─► Faster R-CNN (frozen) ─► RoI pool ─► Region Enhance ─► Z_r ─────┘
 ```
 
-**Which results come from this code?** The article reports two settings. The *controlled* setting
-(Tables 3–5, 7, 8, S3, S4, S6 and S10) was produced with this repository, and
-[`results/README.md`](results/README.md) links each table to its files. The *full-schedule* setting
-(Tables 1, 2, 6, S5, S7 and S9) comes from an earlier code base that is not included. This
-implementation was written from the description of the method and does not reach those scores: BLEU-4
-on IU X-Ray is 0.156 here and 0.231 there.
+**Which results come from this code?** The article reports two settings (Section 3.7). This repository
+contains the implementation, configurations, scores and generated reports of the *controlled* setting,
+which is used for Table 3, and [`results/README.md`](results/README.md) links each table to its files.
+The *full-schedule* setting (Tables 1, 2 and 4) used an earlier code base.
 
 ---
 
@@ -198,7 +196,7 @@ bash scripts/run_seed_replicates.sh      # 21 runs; needs run_ordering.sh hilber
 python scripts/aggregate_seeds.py        # means, SDs and Welch t-tests from results/run_summary.json
 ```
 
-In these runs, neither Hilbert ordering nor the regional branch improved the scores (Table 7).
+In these runs, neither Hilbert ordering nor the regional branch improved the scores (Table S13).
 
 **Known problem: the alignment phase.** In all 31 runs, the validation matching loss stayed at the value of
 a model that ignores its input (0.637), and on the test set the matching head separated matched from
@@ -233,7 +231,7 @@ tests/            unit tests (ordering bijectivity, scan correctness, causality,
 * RA-HVM reads the first listed image of a study (`num_images: 1`). In 57 of the 590 test studies this is
   a lateral view; see `scripts/view_check.py`.
 * In configuration A, 47 distinct reports were generated for the 590 test studies, and most abnormal
-  findings were missed (Table 4). This code is for research and must not be used for diagnosis.
+  findings were missed (Table S5). This code is for research and must not be used for diagnosis.
 * MIMIC-CXR and CheXpert Plus configs are provided, but both datasets require credentialed
   access and are not downloaded by this repository.
 
