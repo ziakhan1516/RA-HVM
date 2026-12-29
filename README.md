@@ -21,7 +21,7 @@ X-ray ─┬─► patch embed ─► Hilbert reorder ─► VSS blocks ──�
 **Which results come from this code?** The article reports two settings (Section 3.7). This repository
 contains the implementation, configurations, scores and generated reports of the *controlled* setting,
 which is used for Table 3, and [`results/README.md`](results/README.md) links each table to its files.
-The *full-schedule* setting (Tables 1, 2 and 4) used an earlier code base.
+The *full-schedule* setting (Tables 1, 2, 4 and 5) used an earlier code base.
 
 ---
 
@@ -196,11 +196,11 @@ bash scripts/run_seed_replicates.sh      # 21 runs; needs run_ordering.sh hilber
 python scripts/aggregate_seeds.py        # means, SDs and Welch t-tests from results/run_summary.json
 ```
 
-In these runs, neither Hilbert ordering nor the regional branch improved the scores (Table S13).
+The results of these runs are in `results/seed_replicates.json` (Table S13 of the article).
 
-**Known problem: the alignment phase.** In all 31 runs, the validation matching loss stayed at the value of
-a model that ignores its input (0.637), and on the test set the matching head separated matched from
-mismatched image–report pairs with an AUC of only 0.51 to 0.58 (0.5 is guessing). Check this before training the report generator:
+**Alignment test.** Before training the report generator, test how well the matching head separates matched
+from mismatched image–report pairs. Our results are in `results/alignment_check_config_*.json` (Note S5 of
+the article):
 
 ```bash
 python scripts/alignment_check.py --config configs/iu_xray_full.yaml \

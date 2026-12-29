@@ -19,7 +19,7 @@ part of IU X-Ray and are not copied here; `scripts/fill_references.py` adds them
 In `run_summary.json`, scores that start with `norm_` use the R2Gen text normalization and are the BLEU,
 METEOR, ROUGE-L and CIDEr values of the article.
 
-Tables 1, 2, 4, S9, S10 and S12 of the article report the full-schedule setting, which used an earlier code base.
+Tables 1, 2, 4, 5, S9, S10 and S12 of the article report the full-schedule setting, which used an earlier code base.
 
 `ablations.json`, `ablations_detector.json`, `benchmark.json`, `collapse_check.json`,
 `occlusion_grounding.json` and `significance.json` are from early small-scale tests on a subset of 569
