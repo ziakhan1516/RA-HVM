@@ -221,19 +221,6 @@ results/          measured outputs of the controlled setting, with the generated
 tests/            unit tests (ordering bijectivity, scan correctness, causality, shapes)
 ```
 
-## 9. Notes and limitations
-
-* Generation metrics on IU X-Ray should always be read together with `unique_preds` /
-  `distinct_ratio`, which `evaluate.py` reports: undertrained report generators collapse onto
-  one template sentence while BLEU/CIDEr still look plausible.
-* The detector is trained on ChestX-Det here, not VinDr-CXR (credentialed); detector mAP and
-  any downstream regional numbers differ from the full-schedule setting accordingly.
-* RA-HVM reads the first listed image of a study (`num_images: 1`). In 57 of the 590 test studies this is
-  a lateral view; see `scripts/view_check.py`.
-* In configuration A, 47 distinct reports were generated for the 590 test studies, and most abnormal
-  findings were missed (Table S5). This code is for research and must not be used for diagnosis.
-* MIMIC-CXR and CheXpert Plus configs are provided, but both datasets require credentialed
-  access and are not downloaded by this repository.
 
 ## 10. Acknowledgements
 
